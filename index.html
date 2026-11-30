@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahul Kumar | Roku Developer</title>
+<meta name="description" content="Roku developer building BrightScript and SceneGraph channels for OTT and video streaming.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060f; --glass:rgba(255,255,255,.06); --glass-b:rgba(255,255,255,.14);
+  --text:#f4f2ff; --muted:#a9a4c7;
+  --c1:#8b5cf6; --c2:#22d3ee; --c3:#f472b6;
+  --grad:linear-gradient(120deg,var(--c1),var(--c2) 55%,var(--c3));
+  --head:"Space Grotesk","Trebuchet MS",sans-serif;
+  --body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f3f0ff; --glass:rgba(255,255,255,.7); --glass-b:rgba(120,90,200,.2);
+  --text:#1b1535; --muted:#5a5280; --c1:#7c3aed; --c2:#0891b2; --c3:#db2777;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1.05rem/1.7 var(--body);overflow-x:hidden;transition:background .3s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+
+/* aurora background */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;background:var(--c1);top:-12vw;left:-8vw}
+.aurora i:nth-child(2){width:38vw;height:38vw;background:var(--c2);top:30vh;right:-10vw;animation-delay:-8s}
+.aurora i:nth-child(3){width:34vw;height:34vw;background:var(--c3);bottom:-12vw;left:25vw;animation-delay:-14s}
+:root[data-theme="light"] .aurora i{opacity:.28}
+@keyframes drift{to{transform:translate(6vw,5vh) scale(1.15)}}
+
+.wrap{max-width:1060px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.03em}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:1.6rem}
+section{padding:4.5rem 0 1rem}
+.glass{background:var(--glass);border:1px solid var(--glass-b);border-radius:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+
+/* header */
+header{position:sticky;top:.8rem;z-index:5;margin:.8rem auto 0;max-width:1060px;padding:0 1rem}
+header .bar{display:flex;align-items:center;justify-content:space-between;padding:.55rem 1rem;border-radius:999px}
+.brand{font:700 1.05rem var(--head);text-decoration:none}
+.actions{display:flex;gap:.5rem;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.6rem 1.3rem;font:600 .95rem var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--glass-b);color:var(--text);background:var(--glass);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--grad);border:0;color:#fff;box-shadow:0 8px 30px -8px var(--c1)}
+.btn.primary:hover{box-shadow:0 12px 40px -6px var(--c2)}
+.btn.sm{padding:.4rem 1rem;font-size:.88rem}
+
+/* hero */
+.hero{padding:5rem 0 1rem}
+.live{display:inline-flex;align-items:center;gap:.55rem;padding:.35rem .9rem;border-radius:999px;font-size:.9rem;color:var(--muted);margin-bottom:1.4rem}
+.live i{width:.55rem;height:.55rem;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{white-space:nowrap;font-size:clamp(2.2rem,7.4vw,5rem);font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.role{font:500 1.35rem var(--head);margin:.9rem 0 1.1rem}
+.lead{max-width:60ch;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+
+/* channel tiles */
+.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.6rem;padding:.5rem 0 1rem}
+.tile{min-height:7.5rem;padding:.9rem;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;border-radius:16px;transition:transform .25s,box-shadow .25s,background .25s}
+.tile b{font:700 1.05rem var(--head)}
+.tile small{color:var(--muted);font-size:.82rem}
+.tile:hover,.tile:focus-visible{transform:translateY(-6px) scale(1.06);background:var(--grad);color:#fff;outline:none;box-shadow:0 18px 40px -12px var(--c1)}
+.tile:hover small,.tile:focus-visible small{color:#fff}
+.hint{color:var(--muted);font-size:.88rem}
+
+/* bento stats */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:1rem}
+.stat{padding:1.5rem;position:relative;overflow:hidden}
+.stat strong{display:block;font:700 clamp(1.7rem,3vw,2.3rem) var(--head);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.95rem}
+.glass.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(255,255,255,.12),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.glass.spot:hover::before{opacity:1}
+
+/* experience */
+.job{padding:1.8rem;margin-bottom:1.2rem;display:grid;grid-template-columns:10rem 1fr;gap:1.5rem}
+.when{color:var(--c2);font:500 .95rem var(--head)}
+.job h3{font-size:1.45rem}
+.org{color:var(--muted);font-weight:600;margin-bottom:.7rem}
+.job h4{font:700 1rem var(--head);margin:1rem 0 .3rem;color:var(--c3)}
+.job ul{padding-left:1.1rem;max-width:68ch}
+.job li{margin:.35rem 0}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem}
+.group{padding:1.3rem}
+.group h3{font-size:1.1rem;margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips span{border:1px solid var(--glass-b);border-radius:999px;padding:.12rem .75rem;font-size:.88rem;background:var(--glass)}
+
+.contact a.link{display:inline-block;margin:0 1.4rem .6rem 0;font-weight:600;text-decoration:none;border-bottom:2px solid var(--c2)}
+footer{padding:3rem 0;color:var(--muted);font-size:.9rem}
+
+@media (max-width:760px){
+  .job{grid-template-columns:1fr;gap:.3rem}
+    header .btn.sm.hide{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:9}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+.typed{font:500 1.15rem var(--body);color:var(--c2)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--c2);margin-left:3px;vertical-align:-.15em;animation:pulse 1s steps(1) infinite}
+.photo{position:relative;width:min(290px,70vw);aspect-ratio:1;justify-self:center;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
+.ring{position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(var(--c1),var(--c2),var(--c3),var(--c1));animation:spin 6s linear infinite;box-shadow:0 0 70px -10px var(--c1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo img{position:relative;width:100%;height:100%;border-radius:50%;display:block;border:7px solid var(--bg);object-fit:cover}
+.fl{position:absolute;padding:.35rem .9rem;border-radius:999px;font:600 .85rem var(--head);animation:bob 4s ease-in-out infinite alternate}
+.f1{top:6%;left:-8%}.f2{top:46%;right:-12%;animation-delay:-1.5s}.f3{bottom:6%;left:-4%;animation-delay:-3s}
+@keyframes bob{to{transform:translateY(-12px)}}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem}
+.counters>div{padding:1.1rem 1.3rem;position:relative;overflow:hidden}
+.counters strong{display:block;font:700 2.3rem var(--head);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.counters span{color:var(--muted);font-size:.9rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}
+.btn.on{background:var(--grad);border:0;color:#fff;box-shadow:0 8px 30px -8px var(--c1)}
+.job[hidden]{display:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+.stat:hover,.group:hover{transform:translateY(-4px);border-color:var(--c2)}
+.stat,.group{transition:transform .25s,border-color .25s,opacity .6s}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.photo{order:-1}.counters{grid-template-columns:1fr 1fr}.f2{right:-4%}}
+
+.photo::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,var(--c1),transparent 60%);opacity:.35;filter:blur(30px);z-index:-1}
+.photo::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--c2);animation:ripple 2.8s ease-out infinite;z-index:-1}
+@keyframes ripple{to{transform:scale(1.45);opacity:0}}
+.orbit{position:absolute;inset:-26px;border-radius:50%;border:1.5px dashed var(--glass-b);animation:spin 18s linear infinite reverse}
+.orbit i{position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--c3);box-shadow:0 0 18px var(--c3)}
+.photo img{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.photo.flip img{transform:rotateY(360deg) scale(1.04)}
+.photo:hover .ring{animation-duration:2s}
+.play{position:absolute;right:4%;bottom:4%;width:3.2rem;height:3.2rem;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 28px -4px var(--c1);transition:transform .2s}
+.play:hover{transform:scale(1.15)}
+.fl{cursor:default;transition:background .3s}
+
+img,svg{max-width:100%}
+.skills{grid-template-columns:repeat(3,1fr)}
+.counters>div,.tile,.stat,.group{height:100%}
+@media (max-width:980px){
+  .bento,.skills{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .hero{padding-top:2.5rem}
+  .hero-grid{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .lead{margin-inline:auto}.cta{justify-content:center}
+  .counters,.channels{grid-template-columns:repeat(2,1fr)}
+  section{padding-top:3rem}
+}
+@media (max-width:560px){
+  .wrap{padding:0 1rem}
+  .bento,.skills{grid-template-columns:1fr}
+  .stat{padding:1.2rem}
+  .counters strong{font-size:1.9rem}
+  .fl{font-size:.72rem;padding:.25rem .6rem}.f1{left:-4%}.f2{right:-6%}.f3{left:0}
+  .btn{padding:.55rem 1.1rem}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .job{padding:1.2rem}
+}
+@media (hover:none){.hint{display:none}}
+#mail{display:inline-flex;align-items:center;justify-content:center;gap:.6rem}#mail .ico{flex:none;display:block}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header>
+  <div class="bar glass">
+    <a class="brand" href="#top">Rahul Kumar</a>
+    <div class="actions">
+      <a class="btn sm hide" href="Rahul_Kumar_Resume.pdf" download>Resume</a>
+      <button id="theme" class="btn sm" type="button" aria-label="Switch colour theme">Light mode</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid"><div>
+    <div class="live glass"><i></i> Open to Roku and OTT projects</div>
+    <h1>Rahul Kumar</h1>
+    <p class="role">Roku Developer in Bengaluru, India<br><span class="typed" id="typed"></span><span class="caret"></span></p>
+    <p class="lead">I build Roku channels in BrightScript and SceneGraph for OTT and video streaming. My focus is reliable playback, fast load times and apps that are easy to navigate with a remote.</p>
+    <div class="cta">
+      <a class="btn primary" href="Rahul_Kumar_Resume.pdf" download="Rahul_Kumar_Resume.pdf">Download resume (PDF)</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    </div>
+    <div class="photo" id="photo"><div class="ring"></div><img src="profile.png" alt="Portrait of Rahul Kumar" width="380" height="380"><div class="orbit"><i></i></div><span class="fl f1 glass">⚡ Buffer Slayer</span><span class="fl f2 glass">🎬 Stream Architect</span><span class="fl f3 glass">✨ Pixel Perfect</span><button class="play" id="play" type="button" aria-label="Spin the photo">▶</button></div>
+    </div>
+    <div class="counters">
+      <div class="glass spot"><strong data-to="5">0</strong><span>channels launched</span></div>
+      <div class="glass spot"><strong data-to="95" data-s="%">0</strong><span>playback success</span></div>
+      <div class="glass spot"><strong data-to="40" data-s="%">0</strong><span>fewer crashes</span></div>
+      <div class="glass spot"><strong data-to="4" data-s=" of 5">0</strong><span>passed certification first time</span></div>
+    </div>
+
+    <nav class="channels" aria-label="Page sections" id="channels">
+      <a class="tile glass" href="#impact"><b>Impact</b><small>Results in numbers</small></a>
+      <a class="tile glass" href="#experience"><b>Experience</b><small>3 companies</small></a>
+      <a class="tile glass" href="#skills"><b>Skills</b><small>Streaming and Roku</small></a>
+      <a class="tile glass" href="#contact"><b>Contact</b><small>Get in touch</small></a>
+    </nav>
+    <p class="hint">Tip: use the left and right arrow keys to move between channels, like a Roku remote.</p>
+  </div>
+
+  <section id="impact"><div class="wrap">
+    <h2>Impact</h2>
+    <div class="bento">
+      <div class="stat glass spot"><strong>89% to 95%</strong><span>Playback success after fixing HLS/DASH manifest and buffering errors on older Roku models</span></div>
+      <div class="stat glass spot"><strong>6s to 3.5s</strong><span>Home-screen load time after caching and paginated REST calls</span></div>
+      <div class="stat glass spot"><strong>5</strong><span>Roku channels launched (VOD and live linear)</span></div>
+      <div class="stat glass spot"><strong>40%</strong><span>Fewer crash reports on an inherited, unstable channel</span></div>
+      <div class="stat glass spot"><strong>4 of 5</strong><span>Channels passed Roku certification on first submission</span></div>
+      <div class="stat glass spot"><strong>6</strong><span>Roku device models tested, catching 4 compatibility bugs before release</span></div>
+    </div>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="tabs" role="group" aria-label="Choose a role"><button class="btn sm on" type="button">Contract, present</button><button class="btn sm" type="button">Robosoft</button><button class="btn sm" type="button">CodeCraft</button></div>
+    <article class="job glass">
+      <div class="when">Present<br>Contract</div>
+      <div>
+        <h3>Roku Developer</h3>
+        <p class="org">Regional and offshore OTT and media clients (names withheld under NDA)</p>
+        <ul>
+          <li>Built and launched 5 Roku channels in BrightScript and SceneGraph, covering VOD catalogs and live linear streams.</li>
+          <li>Raised playback success from 89% to 95% by fixing manifest parsing and buffering errors in HLS and MPEG-DASH streams on older Roku models.</li>
+          <li>Integrated Widevine and PlayReady DRM across 4 channels, with zero DRM-related certification rejections.</li>
+          <li>Rebuilt the JSON/XML content-feed layer with response caching and paginated REST calls, cutting home-screen load time from 6s to 3.5s.</li>
+          <li>Added deep linking and analytics events (play, error, completion) so clients can see viewing and drop-off data.</li>
+          <li>Refactored navigation and video-player components of an inherited channel and cut crash reports by 40% within two release cycles.</li>
+          <li>Manage packaging, submission and Roku certification.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job glass">
+      <div class="when">09/2021 to 03/2022</div>
+      <div>
+        <h3>Software Engineer L1</h3>
+        <p class="org">Robosoft Technologies, Bengaluru</p>
+        <h4>Discovery TLC GO</h4>
+        <ul>
+          <li>Built 7 Roku screens with REST API integration, cutting app load time by 25-30%.</li>
+          <li>Implemented browse, search and playback logic, reducing playback start time by about 20%.</li>
+          <li>Tested on 6 Roku device models and caught 4 compatibility bugs before release.</li>
+        </ul>
+        <h4>Discovery Science Channel GO</h4>
+        <ul>
+          <li>Built and deployed a VOD and live streaming channel fed by JSON/XML endpoints.</li>
+          <li>Cut app load time by 15-20% and crash reports by about 30% by tracing buffering and crash issues to their root causes.</li>
+          <li>Kept the app compatible with new Roku OS releases and SDK updates.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job glass">
+      <div class="when">12/2019 to 08/2021</div>
+      <div>
+        <h3>Associate Engineer</h3>
+        <p class="org">CodeCraft Technologies Pvt Ltd, Bengaluru</p>
+        <ul>
+          <li>Developed Roku TV applications with BrightScript and SceneGraph, including reusable UI components.</li>
+          <li>Implemented HLS playback with Widevine DRM.</li>
+          <li>Optimized performance for smooth streaming and fast navigation across Roku devices.</li>
+          <li>Took part in code reviews and maintained technical documentation.</li>
+        </ul>
+      </div>
+    </article>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="group glass spot"><h3>Languages</h3><div class="chips"><span>BrightScript</span><span>SceneGraph</span><span>XML</span></div></div>
+      <div class="group glass spot"><h3>Streaming and OTT</h3><div class="chips"><span>HLS</span><span>MPEG-DASH</span><span>VOD</span><span>Live streaming</span><span>Widevine</span><span>PlayReady</span><span>WebVTT captions</span><span>Trick play (BIF)</span></div></div>
+      <div class="group glass spot"><h3>Roku platform</h3><div class="chips"><span>Roku SDK</span><span>Deep linking</span><span>Certification</span><span>RAF</span><span>CSAI and SSAI</span><span>VAST/VMAP</span><span>Roku Pay</span><span>Direct Publisher feeds</span></div></div>
+      <div class="group glass spot"><h3>APIs and integration</h3><div class="chips"><span>REST</span><span>JSON</span><span>XML feeds</span><span>OAuth / TVE</span><span>Google Analytics</span><span>Firebase</span><span>Conviva</span></div></div>
+      <div class="group glass spot"><h3>Testing and debugging</h3><div class="chips"><span>Roku debug console</span><span>Rooibos</span><span>Unit testing</span><span>Memory profiling</span><span>Charles Proxy</span></div></div>
+      <div class="group glass spot"><h3>Tools and practices</h3><div class="chips"><span>Git</span><span>GitLab CI</span><span>SourceTree</span><span>JIRA</span><span>Postman</span><span>VS Code</span><span>Agile/Scrum</span><span>Code review</span></div></div>
+    </div>
+  </div></section>
+
+
+  <section id="contact"><div class="wrap contact">
+    <h2>Contact</h2>
+    <p style="color:var(--muted);margin-bottom:1.2rem">Have a channel to build or a playback problem to fix? Send me a message.</p>
+    <a class="link" href="mailto:rahul.rokudev@gmail.com">rahul.rokudev@gmail.com</a>
+    <a class="link" href="https://www.linkedin.com/in/rahul-kumar-531593162/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="link" href="https://github.com/rahul-rokudev" target="_blank" rel="noopener">GitHub</a>
+    <div class="cta"><a class="btn primary" href="Rahul_Kumar_Resume.pdf" download="Rahul_Kumar_Resume.pdf">Download resume (PDF)</a><a class="btn" id="mail" href="mailto:rahul.rokudev@gmail.com?subject=Hello%20Rahul%2C%20Roku%20project%20inquiry"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 7 9 6.5L21 7"/></svg><span>Send email</span></a></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">&copy; <span id="yr"></span> Rahul Kumar</div></footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const root = document.documentElement, btn = document.getElementById('theme');
+function setTheme(t){ root.dataset.theme = t; btn.textContent = t === 'light' ? 'Dark mode' : 'Light mode'; }
+try { setTheme(localStorage.getItem('theme') || 'dark'); } catch(e){ setTheme('dark'); }
+btn.addEventListener('click', () => {
+  const t = root.dataset.theme === 'light' ? 'dark' : 'light';
+  setTheme(t);
+  try { localStorage.setItem('theme', t); } catch(e){}
+});
+
+// Arrow-key navigation across channel tiles
+const tiles = [...document.querySelectorAll('#channels .tile')];
+tiles.forEach((tile, i) => tile.addEventListener('keydown', e => {
+  const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+  if (n !== null && tiles[n]) { e.preventDefault(); tiles[n].focus(); }
+}));
+
+// Cursor spotlight on glass cards
+document.querySelectorAll('.spot').forEach(el => el.addEventListener('pointermove', e => {
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--x', (e.clientX - r.left) + 'px');
+  el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+}));
+
+// Typed role line
+const ph=['I build Roku channels.','I fix HLS and DASH playback.','I ship DRM-protected streams.','I make TV apps feel fast.'],ty=document.getElementById('typed');
+let pi=0,ci=0,del=false;
+(function tick(){const t=ph[pi];ty.textContent=t.slice(0,ci);
+ if(!del&&ci===t.length){del=true;return setTimeout(tick,1600)}
+ if(del&&ci===0){del=false;pi=(pi+1)%ph.length}
+ ci+=del?-1:1;setTimeout(tick,del?35:65)})();
+// Counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.to,s=el.dataset.s||'',t0=performance.now();
+ (function f(n){const k=Math.min((n-t0)/1200,1);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+document.querySelectorAll('[data-to]').forEach(el=>io.observe(el));
+// Reveal on scroll
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.stat,.group,.job').forEach(el=>{el.classList.add('rv');rv.observe(el)});
+// Experience tabs
+const tb=[...document.querySelectorAll('.tabs .btn')],jobs=[...document.querySelectorAll('.job')];
+function show(i){tb.forEach((b,j)=>b.classList.toggle('on',i===j));jobs.forEach((j,k)=>{j.hidden=i!==k;if(i===k)j.classList.add('in')})}
+tb.forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);
+// Photo tilt
+const ph3=document.getElementById('photo');
+ph3.addEventListener('pointermove',e=>{const r=ph3.getBoundingClientRect();ph3.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*18+'deg');ph3.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*18+'deg')});
+ph3.addEventListener('pointerleave',()=>{ph3.style.setProperty('--rx','0deg');ph3.style.setProperty('--ry','0deg')});
+// Scroll progress + copy email
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{bar.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
+
+// Photo click: spin, shuffle chip words
+const pw=[['⚡ Buffer Slayer','🎬 Stream Architect','✨ Pixel Perfect'],['🚀 Load Time Cutter','🔐 DRM Guardian','🎯 Zero Crash Mindset'],['📺 Remote Whisperer','🛠️ Bug Hunter','🌟 Certified Smooth']];let wi=0;
+function spin(){wi=(wi+1)%pw.length;ph3.classList.remove('flip');void ph3.offsetWidth;ph3.classList.add('flip');document.querySelectorAll('.fl').forEach((c,i)=>c.textContent=pw[wi][i])}
+document.getElementById('play').addEventListener('click',spin);ph3.querySelector('img').addEventListener('click',spin);
+
+// Send email: desktop opens Gmail compose in a new tab; phones use the mail app via mailto
+document.getElementById('mail').addEventListener('click',e=>{
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ e.preventDefault();
+ const u='https://mail.google.com/mail/?view=cm&fs=1&to=rahul.rokudev@gmail.com&su='+encodeURIComponent('Hello Rahul, Roku project inquiry');
+ if(!window.open(u,'_blank','noopener'))location.href=e.currentTarget.href;
+});
+</script>
+</body>
+</html>
